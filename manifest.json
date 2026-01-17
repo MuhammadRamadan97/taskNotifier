@@ -1,0 +1,27 @@
+{
+    "manifest_version": 3,
+    "name": "Tasks Monitor",
+    "version": "1.0",
+    "description": "Notifies you when new tasks are available",
+    "permissions": [
+        "notifications",
+        "storage",
+        "tabs"
+    ],
+    "background": {
+        "service_worker": "background.js"
+    },
+    "content_scripts": [
+        {
+            "matches": [
+                "*://*/*"
+            ],
+            "js": [
+                "content.js"
+            ]
+        }
+    ],
+    "icons": {
+        "128": "icon.png"
+    }
+}
